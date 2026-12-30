@@ -8,9 +8,9 @@ import java.util.Map;
 import static io.microsphere.multiple.active.zone.ZoneConstants.ZONE_PROPERTY_NAME;
 
 /**
- * {@link ZoneResolver} for Spring cloud {@link ServiceInstance}
+ * {@link ZoneResolver} for Spring Cloud {@link ServiceInstance}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class CloudServerZoneResolver implements ZoneResolver<ServiceInstance> {

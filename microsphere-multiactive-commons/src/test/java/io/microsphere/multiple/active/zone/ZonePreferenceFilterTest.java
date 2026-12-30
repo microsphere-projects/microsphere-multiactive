@@ -4,10 +4,11 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
+import static java.util.Arrays.asList;
+import static java.util.Collections.emptyList;
+import static java.util.Collections.singletonList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -68,13 +69,13 @@ class ZonePreferenceFilterTest {
 
     @Test
     void testFilterEmptyList() {
-        List<ZoneEntity> empty = Collections.emptyList();
+        List<ZoneEntity> empty = emptyList();
         assertSame(empty, filter.filter(empty));
     }
 
     @Test
     void testFilterSingleElementList() {
-        List<ZoneEntity> single = Collections.singletonList(new ZoneEntity("zone-a"));
+        List<ZoneEntity> single = singletonList(new ZoneEntity("zone-a"));
         assertSame(single, filter.filter(single));
     }
 
@@ -83,7 +84,7 @@ class ZonePreferenceFilterTest {
     @Test
     void testFilterWhenZoneContextDisabled() {
         zoneContext.setEnabled(false);
-        List<ZoneEntity> entities = Arrays.asList(new ZoneEntity("zone-a"), new ZoneEntity("zone-b"));
+        List<ZoneEntity> entities = asList(new ZoneEntity("zone-a"), new ZoneEntity("zone-b"));
         assertSame(entities, filter.filter(entities));
     }
 
@@ -92,7 +93,7 @@ class ZonePreferenceFilterTest {
     @Test
     void testFilterWhenPreferenceDisabled() {
         zoneContext.setPreferenceEnabled(false);
-        List<ZoneEntity> entities = Arrays.asList(new ZoneEntity("zone-a"), new ZoneEntity("zone-b"));
+        List<ZoneEntity> entities = asList(new ZoneEntity("zone-a"), new ZoneEntity("zone-b"));
         assertSame(entities, filter.filter(entities));
     }
 
@@ -101,21 +102,21 @@ class ZonePreferenceFilterTest {
     @Test
     void testFilterIgnoredWhenZoneIsDefault() {
         zoneContext.setZone("defaultZone");
-        List<ZoneEntity> entities = Arrays.asList(new ZoneEntity("zone-a"), new ZoneEntity("zone-b"));
+        List<ZoneEntity> entities = asList(new ZoneEntity("zone-a"), new ZoneEntity("zone-b"));
         assertSame(entities, filter.filter(entities));
     }
 
     @Test
     void testFilterIgnoredWhenZoneIsBlank() {
         zoneContext.setZone("  ");
-        List<ZoneEntity> entities = Arrays.asList(new ZoneEntity("zone-a"), new ZoneEntity("zone-b"));
+        List<ZoneEntity> entities = asList(new ZoneEntity("zone-a"), new ZoneEntity("zone-b"));
         assertSame(entities, filter.filter(entities));
     }
 
     @Test
     void testFilterIgnoredWhenZoneIsDEFAULTZONECaseInsensitive() {
         zoneContext.setZone("DEFAULTZONE");
-        List<ZoneEntity> entities = Arrays.asList(new ZoneEntity("zone-a"), new ZoneEntity("zone-b"));
+        List<ZoneEntity> entities = asList(new ZoneEntity("zone-a"), new ZoneEntity("zone-b"));
         assertSame(entities, filter.filter(entities));
     }
 
@@ -123,7 +124,7 @@ class ZonePreferenceFilterTest {
 
     @Test
     void testFilterReturnsMatchingZoneEntities() {
-        List<ZoneEntity> entities = Arrays.asList(
+        List<ZoneEntity> entities = asList(
                 new ZoneEntity("zone-a"),
                 new ZoneEntity("zone-b"),
                 new ZoneEntity("zone-a")
@@ -135,7 +136,7 @@ class ZonePreferenceFilterTest {
 
     @Test
     void testFilterReturnsAllWhenNoSameZoneFound() {
-        List<ZoneEntity> entities = Arrays.asList(
+        List<ZoneEntity> entities = asList(
                 new ZoneEntity("zone-b"),
                 new ZoneEntity("zone-c")
         );
@@ -149,7 +150,7 @@ class ZonePreferenceFilterTest {
     void testFilterUpstreamZoneNotReady() {
         // Only 1 entity has a zone out of 2, so 50% < 100% threshold
         zoneContext.setPreferenceUpstreamZoneReadyPercentage(100);
-        List<ZoneEntity> entities = Arrays.asList(
+        List<ZoneEntity> entities = asList(
                 new ZoneEntity("zone-a"),
                 new ZoneEntity(null) // null zone
         );
@@ -164,7 +165,7 @@ class ZonePreferenceFilterTest {
     void testFilterUnderSameZoneMinAvailableThreshold() {
         zoneContext.setPreferenceUpstreamSameZoneMinAvailable(5);
         // Only 1 same-zone entity, below threshold of 5
-        List<ZoneEntity> entities = Arrays.asList(
+        List<ZoneEntity> entities = asList(
                 new ZoneEntity("zone-a"),
                 new ZoneEntity("zone-b"),
                 new ZoneEntity("zone-b")
@@ -179,7 +180,7 @@ class ZonePreferenceFilterTest {
     @Test
     void testFilterWithDisabledZone() {
         zoneContext.setPreferenceUpstreamDisabledZone("zone-c");
-        List<ZoneEntity> entities = Arrays.asList(
+        List<ZoneEntity> entities = asList(
                 new ZoneEntity("zone-a"),
                 new ZoneEntity("zone-b"),
                 new ZoneEntity("zone-c"),
@@ -194,7 +195,7 @@ class ZonePreferenceFilterTest {
     @Test
     void testFilterWithDisabledZoneMultiple() {
         zoneContext.setPreferenceUpstreamDisabledZone("zone-b,zone-c");
-        List<ZoneEntity> entities = Arrays.asList(
+        List<ZoneEntity> entities = asList(
                 new ZoneEntity("zone-a"),
                 new ZoneEntity("zone-b"),
                 new ZoneEntity("zone-c"),
@@ -208,7 +209,7 @@ class ZonePreferenceFilterTest {
     void testFilterWithDisabledZoneResultingInNotEnoughEntities() {
         // After disabling zones, only 1 entity remains → return original list
         zoneContext.setPreferenceUpstreamDisabledZone("zone-b");
-        List<ZoneEntity> entities = Arrays.asList(
+        List<ZoneEntity> entities = asList(
                 new ZoneEntity("zone-a"),
                 new ZoneEntity("zone-b")
         );
@@ -226,7 +227,7 @@ class ZonePreferenceFilterTest {
 
     @Test
     void testFilterWithNullEntityInList() {
-        List<ZoneEntity> entities = Arrays.asList(
+        List<ZoneEntity> entities = asList(
                 new ZoneEntity("zone-a"),
                 null,
                 new ZoneEntity("zone-b")
@@ -240,7 +241,7 @@ class ZonePreferenceFilterTest {
     @Test
     void testFilterWithNullEntityAndLowerThreshold() {
         zoneContext.setPreferenceUpstreamZoneReadyPercentage(50);
-        List<ZoneEntity> entities = Arrays.asList(
+        List<ZoneEntity> entities = asList(
                 new ZoneEntity("zone-a"),
                 null,
                 new ZoneEntity("zone-b")
@@ -259,7 +260,7 @@ class ZonePreferenceFilterTest {
         // Now reset and manually set blank-like zone by setZone with an empty trimmed value
         // We cannot set " " directly because setZone trims it, resulting in "" which isBlank
         zoneContext.setZone("");
-        List<ZoneEntity> entities = Arrays.asList(new ZoneEntity("zone-a"), new ZoneEntity("zone-b"));
+        List<ZoneEntity> entities = asList(new ZoneEntity("zone-a"), new ZoneEntity("zone-b"));
         assertSame(entities, filter.filter(entities));
     }
 }

@@ -43,7 +43,7 @@ import static io.microsphere.multiple.active.zone.ZoneConstants.LOCATOR_PROPERTY
 import static io.microsphere.multiple.active.zone.ZoneConstants.LOCATOR_TIMEOUT_PROPERTY_NAME;
 import static io.microsphere.multiple.active.zone.ZoneConstants.ORIGINAL_ZONE;
 import static io.microsphere.multiple.active.zone.ZoneConstants.PREFERENCE_ENABLED_PROPERTY_NAME;
-import static io.microsphere.multiple.active.zone.ZoneConstants.PREFERENCE_FILER_PROPERTY_NAME_PREFIX;
+import static io.microsphere.multiple.active.zone.ZoneConstants.PREFERENCE_FILTER_PROPERTY_NAME_PREFIX;
 import static io.microsphere.multiple.active.zone.ZoneConstants.PREFERENCE_FILTER_ORDER_PROPERTY_NAME;
 import static io.microsphere.multiple.active.zone.ZoneConstants.PREFERENCE_PROPERTY_NAME_PREFIX;
 import static io.microsphere.multiple.active.zone.ZoneConstants.PREFERENCE_UPSTREAM_DISABLED_ZONE_PROPERTY_NAME;
@@ -85,7 +85,7 @@ class ZoneConstantsTest {
         assertEquals("microsphere.availability.zone.preference.enabled", PREFERENCE_ENABLED_PROPERTY_NAME);
 
         // Zone Preference Filter Properties
-        assertEquals("microsphere.availability.zone.preference.filter.", PREFERENCE_FILER_PROPERTY_NAME_PREFIX);
+        assertEquals("microsphere.availability.zone.preference.filter.", PREFERENCE_FILTER_PROPERTY_NAME_PREFIX);
         assertEquals("10", DEFAULT_ZONE_PREFERENCE_FILTER_ORDER_PROPERTY_VALUE);
         assertEquals(10, DEFAULT_ZONE_PREFERENCE_FILTER_ORDER);
         assertEquals("microsphere.availability.zone.preference.filter.order", PREFERENCE_FILTER_ORDER_PROPERTY_NAME);

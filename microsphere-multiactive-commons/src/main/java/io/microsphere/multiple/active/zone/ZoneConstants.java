@@ -9,7 +9,9 @@ import static java.lang.Boolean.parseBoolean;
 import static java.lang.Integer.parseInt;
 
 /**
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * The constants of zone
+ *
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public interface ZoneConstants {
@@ -22,17 +24,13 @@ public interface ZoneConstants {
     String ENABLED_PROPERTY_NAME_SUFFIX = DOT + ENABLED_PROPERTY_NAME;
 
     /**
-     * The default value of zone that is compatible with Eureka zone.
-     *
-     * @see org.springframework.cloud.netflix.eureka.EurekaClientConfigBean#DEFAULT_ZONE
+     * The default value of zone that is compatible with the Eureka zone,
+     * whose value is aligned with {@code EurekaClientConfigBean.DEFAULT_ZONE}.
      */
     String DEFAULT_ZONE = "defaultZone";
 
     /**
-     * The value of zone is used to revert the original zone where
-     * {@link io.microsphere.multiple.active.zone.spring.ZoneLocator} locates
-     *
-     * @see io.microsphere.multiple.active.zone.spring.ZoneLocator
+     * The zone value used to revert to the original zone located by {@code ZoneLocator}
      */
     String ORIGINAL_ZONE = "originalZone";
 
@@ -81,7 +79,7 @@ public interface ZoneConstants {
     String PREFERENCE_PROPERTY_NAME_PREFIX = ZONE_PROPERTY_NAME + DOT + "preference" + DOT;
 
     /**
-     * The porperty value of default value of zone preference that is enabled or not.
+     * The default property value of the zone preference enabled flag.
      */
     String DEFAULT_PREFERENCE_ENABLED_PROPERTY_VALUE = "false";
 
@@ -105,7 +103,7 @@ public interface ZoneConstants {
     /**
      * The property name prefix of zone preference filter : "microsphere.availability.zone.preference.filter."
      */
-    String PREFERENCE_FILER_PROPERTY_NAME_PREFIX = PREFERENCE_PROPERTY_NAME_PREFIX + "filter" + DOT;
+    String PREFERENCE_FILTER_PROPERTY_NAME_PREFIX = PREFERENCE_PROPERTY_NAME_PREFIX + "filter" + DOT;
 
     /**
      * The property value of default zone preference filter order : "10"
@@ -125,7 +123,7 @@ public interface ZoneConstants {
             defaultValue = DEFAULT_ZONE_PREFERENCE_FILTER_ORDER_PROPERTY_VALUE,
             source = APPLICATION_SOURCE
     )
-    String PREFERENCE_FILTER_ORDER_PROPERTY_NAME = PREFERENCE_FILER_PROPERTY_NAME_PREFIX + "order";
+    String PREFERENCE_FILTER_ORDER_PROPERTY_NAME = PREFERENCE_FILTER_PROPERTY_NAME_PREFIX + "order";
 
     // Zone Preference Upstream Properties
 

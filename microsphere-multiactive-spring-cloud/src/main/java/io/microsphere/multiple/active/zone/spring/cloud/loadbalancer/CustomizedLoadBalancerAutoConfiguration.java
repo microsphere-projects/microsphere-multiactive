@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * {@link ZonePreferenceServiceInstanceListSupplier} Auto-Configuration Class
  *
- * @author <a href="mailto:warlklown@gmail.com">Walklown<a/>
+ * @author <a href="mailto:warlklown@gmail.com">Walklown</a>
  * @since 1.0.0
  */
 @Configuration(proxyBeanMethods = false)

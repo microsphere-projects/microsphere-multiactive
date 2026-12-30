@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.microsphere.multiple.active.zone.spring.AbstractZoneLocator;
 import io.microsphere.multiple.active.zone.spring.ZoneLocator;
 import org.springframework.core.env.Environment;
-import org.springframework.util.StringUtils;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -13,9 +12,9 @@ import java.util.Map;
 
 import static io.microsphere.io.IOUtils.copyToString;
 import static java.nio.charset.StandardCharsets.UTF_8;
+import static org.springframework.util.StringUtils.hasText;
 
 /**
- *
  * The {@link ZoneLocator} based on <a href=
  * "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/container-metadata.html">Amazon ECS
  * container metadata file</a>.
@@ -23,7 +22,7 @@ import static java.nio.charset.StandardCharsets.UTF_8;
  * Beginning with version 1.15.0 of the Amazon ECS container agent, various container metadata is
  * available within your containers or the host container instance.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ZoneLocator
  * @see EcsTaskMetadataEndpointV4ZoneLocator
  * @since 1.0.0
@@ -49,7 +48,7 @@ public class EcsContainerMetadataFileZoneLocator extends AbstractZoneLocator {
     public String locate(Environment environment) {
         String metadataFilePath = environment.getProperty(METADATA_FILE_ENV_NAME);
         String zone = null;
-        if (StringUtils.hasText(metadataFilePath)) {
+        if (hasText(metadataFilePath)) {
             File metadataFile = new File(metadataFilePath);
             if (metadataFile.canRead()) {
                 try (InputStream inputStream = new FileInputStream(metadataFile)) {
@@ -58,7 +57,7 @@ public class EcsContainerMetadataFileZoneLocator extends AbstractZoneLocator {
                     Map metadata = objectMapper.readValue(json, Map.class);
                     Object zoneValue = metadata.get(ZONE_FIELD_NAME);
                     zone = zoneValue == null ? null : String.valueOf(zoneValue);
-                    logger.info("The zone ['{}'] was located from the Amazon ECS Container metadata file [path: : '{}' , property name: '{}']", zone,
+                    logger.info("The zone ['{}'] was located from the Amazon ECS Container metadata file [path : '{}' , property name: '{}']", zone,
                             metadataFile.getAbsolutePath(), METADATA_FILE_ENV_NAME);
                 } catch (Throwable e) {
                     logger.error("Read Amazon ECS container metadata file [path : '{}'] failed", metadataFile.getAbsolutePath(), e);

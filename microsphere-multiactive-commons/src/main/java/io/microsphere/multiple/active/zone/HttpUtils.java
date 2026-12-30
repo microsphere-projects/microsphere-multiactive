@@ -14,9 +14,9 @@ import static io.microsphere.util.StringUtils.isNotBlank;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 /**
- * The utilities class for simple http request.
+ * The utility class for simple HTTP requests.
  *
- * @author <a href="mailto:warlklown@gmail.com">Walklown<a/>
+ * @author <a href="mailto:warlklown@gmail.com">Walklown</a>
  * @since 1.0.0
  */
 public abstract class HttpUtils {
@@ -24,12 +24,12 @@ public abstract class HttpUtils {
     private static final Logger logger = getLogger(HttpUtils.class);
 
     /**
-     * Retrieve a representation by doing a GET on the specified URL. The response (if any) is returned.
+     * Retrieves a representation by doing a GET on the specified URL. The response (if any) is returned.
      *
-     * @param url     the URL
-     * @param timeout timeout – an int that specifies the connect timeout value in milliseconds
-     * @return The response context
-     * @throws IOException
+     * @param url     the URL to send the GET request to
+     * @param timeout the connect and read timeout value in milliseconds
+     * @return the response content, or {@code null} if the response is not available
+     * @throws IOException if an I/O error occurs
      */
     public static String doGet(String url, int timeout) throws IOException {
         String content = null;

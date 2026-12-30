@@ -24,7 +24,7 @@ import io.microsphere.multiple.active.zone.ZoneResolver;
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Server
- * @since ZoneResolver
+ * @since 1.0.0
  */
 public class RibbonServerZoneResolver<T extends Server> implements ZoneResolver<T> {
 

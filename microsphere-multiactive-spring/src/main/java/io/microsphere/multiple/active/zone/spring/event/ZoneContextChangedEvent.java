@@ -11,9 +11,9 @@ import java.util.List;
 import static java.util.Collections.unmodifiableList;
 
 /**
- * {@link ZoneContext} Changed {@link ApplicationEvent Event}
+ * The {@link ApplicationEvent} raised when the {@link ZoneContext} is changed
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class ZoneContextChangedEvent extends ApplicationContextEvent {
@@ -23,12 +23,11 @@ public class ZoneContextChangedEvent extends ApplicationContextEvent {
     private final List<PropertyChangeEvent> propertyChangeEvents;
 
     /**
-     * Create a new ContextStartedEvent.
+     * Create a new {@link ZoneContextChangedEvent}.
      *
-     * @param context              the {@code ApplicationContext} that the event is raised for (must not be
-     *                             {@code null})
-     * @param zoneContext          {@link ZoneContext}
-     * @param propertyChangeEvents {@link PropertyChangeEvent} List
+     * @param context              the {@code ApplicationContext} that the event is raised for (must not be {@code null})
+     * @param zoneContext          the {@link ZoneContext} that was changed
+     * @param propertyChangeEvents the list of {@link PropertyChangeEvent}s
      */
     public ZoneContextChangedEvent(ApplicationContext context, ZoneContext zoneContext, List<PropertyChangeEvent> propertyChangeEvents) {
         super(context);

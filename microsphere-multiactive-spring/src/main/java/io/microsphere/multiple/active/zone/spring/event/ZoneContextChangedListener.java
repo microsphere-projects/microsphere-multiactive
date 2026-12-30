@@ -1,7 +1,6 @@
 package io.microsphere.multiple.active.zone.spring.event;
 
 import io.microsphere.logging.Logger;
-import io.microsphere.multiple.active.zone.ZoneConstants;
 import io.microsphere.multiple.active.zone.ZoneContext;
 import io.microsphere.multiple.active.zone.spring.ZoneLocator;
 import org.springframework.beans.BeansException;
@@ -12,11 +11,9 @@ import org.springframework.context.EnvironmentAware;
 import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.context.event.SmartApplicationListener;
 import org.springframework.core.env.Environment;
-import org.springframework.util.StringUtils;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -27,6 +24,7 @@ import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_PREFERENCE_UPSTREAM_DISABLED_ZONE;
 import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_PREFERENCE_UPSTREAM_SAME_ZONE_MIN_AVAILABLE;
 import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_PREFERENCE_UPSTREAM_ZONE_READY_PERCENTAGE;
+import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_ZONE;
 import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_ZONE_ENABLED;
 import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_ZONE_PREFERENCE_ENABLED;
 import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_ZONE_PREFERENCE_FILTER_ORDER;
@@ -40,16 +38,18 @@ import static io.microsphere.multiple.active.zone.ZoneConstants.ZONE_ENABLED_PRO
 import static io.microsphere.multiple.active.zone.ZoneConstants.ZONE_PROPERTY_NAME;
 import static io.microsphere.util.ClassLoaderUtils.getClassLoader;
 import static io.microsphere.util.ClassLoaderUtils.resolveClass;
+import static java.util.Arrays.asList;
+import static org.springframework.util.StringUtils.hasText;
 
 /**
- * A listener to change the {@link ZoneContext} on one of those being raised :
+ * A listener that changes the {@link ZoneContext} when one of the following events is raised:
  * <ul>
- *     <li>{@link #APPLICATION_STARTED_EVENT_CLASS_NAME org.springframework.boot.context.event.ApplicationStartedEvent}</li>
- *     <li>{@link #ENVIRONMENT_CHANGE_EVENT_CLASS_NAME org.springframework.cloud.context.environment.EnvironmentChangeEvent}</li>
+ *     <li>{@code org.springframework.boot.context.event.ApplicationStartedEvent}</li>
+ *     <li>{@code org.springframework.cloud.context.environment.EnvironmentChangeEvent}</li>
  *     <li>{@link ContextRefreshedEvent}</li>
  * </ul>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ZoneContext
  * @since 1.0.0
  */
@@ -81,7 +81,7 @@ public class ZoneContextChangedListener implements SmartApplicationListener, App
 
     private static final boolean IS_SPRING_BOOT_APPLICATION = ENVIRONMENT_CHANGE_EVENT_CLASS == null && APPLICATION_STARTED_EVENT_CLASS != null;
 
-    protected static final List<String> ZONE_CONTEXT_PROPERTY_NAMES = Arrays.asList(
+    protected static final List<String> ZONE_CONTEXT_PROPERTY_NAMES = asList(
             ZONE_PROPERTY_NAME,
             ZONE_ENABLED_PROPERTY_NAME,
             PREFERENCE_ENABLED_PROPERTY_NAME,
@@ -145,7 +145,7 @@ public class ZoneContextChangedListener implements SmartApplicationListener, App
         try {
             // Add PropertyChangeListener temporarily
             zoneContext.addPropertyChangeListener(listener);
-            // Handle property changed if matched
+            // Handle property changes if matched
             for (String propertyName : propertyNames) {
                 Consumer<String> propertyChangedHandler = propertyChangedHandlers.get(propertyName);
                 if (propertyChangedHandler != null) {
@@ -153,7 +153,7 @@ public class ZoneContextChangedListener implements SmartApplicationListener, App
                 }
             }
         } finally {
-            // Remove PropertyChangeListener finally
+            // Remove PropertyChangeListener in finally
             zoneContext.removePropertyChangeListener(listener);
         }
 
@@ -171,7 +171,7 @@ public class ZoneContextChangedListener implements SmartApplicationListener, App
 
     private void changeZone(String propertyName) {
         String zone = getProperty(propertyName, ORIGINAL_ZONE);
-        if (StringUtils.hasText(zone)) {
+        if (hasText(zone)) {
             // Revert to original zone
             if (ORIGINAL_ZONE.equalsIgnoreCase(zone)) {
                 zone = revertOriginalZone();
@@ -181,7 +181,7 @@ public class ZoneContextChangedListener implements SmartApplicationListener, App
     }
 
     private String revertOriginalZone() {
-        String originalZone = ZoneConstants.DEFAULT_ZONE;
+        String originalZone = DEFAULT_ZONE;
         if (zoneLocator.supports(environment)) {
             originalZone = zoneLocator.locate(environment);
         } else {

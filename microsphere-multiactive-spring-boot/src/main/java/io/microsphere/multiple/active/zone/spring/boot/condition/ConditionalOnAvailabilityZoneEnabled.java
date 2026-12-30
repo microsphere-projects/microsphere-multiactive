@@ -29,9 +29,9 @@ import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
- * {@link @Conditional} that checks if zone is enabled
+ * {@link Conditional} that checks if the Availability Zone feature is enabled
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Conditional
  * @since 1.0.0
  */

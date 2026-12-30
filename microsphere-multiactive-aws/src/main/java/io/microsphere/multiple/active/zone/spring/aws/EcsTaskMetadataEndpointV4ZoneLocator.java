@@ -1,17 +1,17 @@
 package io.microsphere.multiple.active.zone.spring.aws;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.microsphere.multiple.active.zone.HttpUtils;
 import io.microsphere.multiple.active.zone.spring.AbstractZoneLocator;
 import io.microsphere.multiple.active.zone.spring.ZoneLocator;
 import org.springframework.context.EnvironmentAware;
 import org.springframework.core.env.Environment;
-import org.springframework.util.StringUtils;
 
 import java.util.Map;
 
+import static io.microsphere.multiple.active.zone.HttpUtils.doGet;
 import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_TIMEOUT;
 import static io.microsphere.multiple.active.zone.ZoneConstants.LOCATOR_TIMEOUT_PROPERTY_NAME;
+import static org.springframework.util.StringUtils.hasText;
 
 /**
  * The {@link ZoneLocator} based on <a href=
@@ -21,9 +21,9 @@ import static io.microsphere.multiple.active.zone.ZoneConstants.LOCATOR_TIMEOUT_
  * The environment variable is injected by default into the containers of Amazon ECS tasks launched
  * on Amazon EC2 Linux instances that are running at least version 1.39.0 of the Amazon ECS
  * container agent. For Amazon EC2 Windows instances that use awsvpc network mode, the Amazon ECS
- * container agent must be at least version 1.54.0
+ * container agent must be at least version 1.54.0.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ZoneLocator
  * @since 1.0.0
  */
@@ -50,10 +50,10 @@ public class EcsTaskMetadataEndpointV4ZoneLocator extends AbstractZoneLocator im
     public String locate(Environment environment) {
         String uri = environment.getProperty(METADATA_URI_V4_ENV_NAME);
         String zone = null;
-        if (StringUtils.hasText(uri)) {
+        if (hasText(uri)) {
             String taskURL = uri + "/task";
             try {
-                String json = HttpUtils.doGet(taskURL, timeout);
+                String json = doGet(taskURL, timeout);
                 ObjectMapper objectMapper = new ObjectMapper();
                 Map metadata = objectMapper.readValue(json, Map.class);
                 Object zoneValue = metadata.get(ZONE_FIELD_NAME);
