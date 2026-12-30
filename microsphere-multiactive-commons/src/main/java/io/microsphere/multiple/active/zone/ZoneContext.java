@@ -24,7 +24,7 @@ import static io.microsphere.util.StringUtils.trimAllWhitespace;
 /**
  * The context of zone
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class ZoneContext {
@@ -118,21 +118,21 @@ public class ZoneContext {
     }
 
     /**
-     * @return Zone context enabled or not
+     * @return whether the zone context is enabled
      */
     public boolean isEnabled() {
         return enabled;
     }
 
     /**
-     * @return current zone in the context
+     * @return the current zone in the context
      */
     public String getZone() {
         return zone;
     }
 
     /**
-     * @return Zone preference enabled or not
+     * @return whether the zone preference is enabled
      */
     public boolean isPreferenceEnabled() {
         return preferenceEnabled;
@@ -146,28 +146,28 @@ public class ZoneContext {
     }
 
     /**
-     * @return the zone ready percentage of upstream servers(nodes) for zone-preference
+     * @return the zone ready percentage of upstream servers (nodes) for zone-preference
      */
     public int getPreferenceUpstreamZoneReadyPercentage() {
         return preferenceUpstreamZoneReadyPercentage;
     }
 
     /**
-     * @return the mix available of upstream servers(nodes) in the same zone for zone-preference
+     * @return the minimum available count of upstream servers (nodes) in the same zone for zone-preference
      */
     public int getPreferenceUpstreamSameZoneMinAvailable() {
         return preferenceUpstreamSameZoneMinAvailable;
     }
 
     /**
-     * @return the disabled zone of upstream servers(nodes) for zone-preference
+     * @return the disabled zone of upstream servers (nodes) for zone-preference
      */
     public String getPreferenceUpstreamDisabledZone() {
         return preferenceUpstreamDisabledZone;
     }
 
     /**
-     * Enable and returns previous enabled status
+     * Enables the zone context and returns the previous enabled status
      *
      * @return previous enabled status
      */
@@ -180,7 +180,7 @@ public class ZoneContext {
     }
 
     /**
-     * Reset to default status
+     * Resets to the default status
      */
     public void reset() {
         setEnabled(DEFAULT_ZONE_ENABLED);

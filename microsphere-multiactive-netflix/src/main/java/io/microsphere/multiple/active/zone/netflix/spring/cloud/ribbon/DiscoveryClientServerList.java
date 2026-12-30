@@ -20,7 +20,8 @@ import com.netflix.loadbalancer.ServerList;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
 
 import java.util.List;
-import java.util.stream.Collectors;
+
+import static java.util.stream.Collectors.toList;
 
 /**
  * {@link ServerList} based on Spring Cloud {@link DiscoveryClient}
@@ -28,7 +29,7 @@ import java.util.stream.Collectors;
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see DiscoveryClientServer
  * @see ServerList
- * @since DiscoveryClient
+ * @since 1.0.0
  */
 public class DiscoveryClientServerList implements ServerList<DiscoveryClientServer> {
 
@@ -51,6 +52,6 @@ public class DiscoveryClientServerList implements ServerList<DiscoveryClientServ
         return discoveryClient.getInstances(serviceName)
                 .stream()
                 .map(DiscoveryClientServer::new)
-                .collect(Collectors.toList());
+                .collect(toList());
     }
 }

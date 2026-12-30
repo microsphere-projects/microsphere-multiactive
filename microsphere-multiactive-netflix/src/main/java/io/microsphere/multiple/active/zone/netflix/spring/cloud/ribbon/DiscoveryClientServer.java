@@ -25,8 +25,7 @@ import static io.microsphere.multiple.active.zone.spring.cloud.CloudServerZoneRe
  * Ribbon {@link Server} based on Spring Cloud Commons {@link ServiceInstance}
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @since ServiceInstance
- * @since Server
+ * @since 1.0.0
  */
 public class DiscoveryClientServer extends Server {
 
@@ -55,7 +54,7 @@ public class DiscoveryClientServer extends Server {
         return metaInfo;
     }
 
-    final static class ServiceInstanceMetaInfo implements MetaInfo {
+    static final class ServiceInstanceMetaInfo implements MetaInfo {
 
         private final ServiceInstance serviceInstance;
 

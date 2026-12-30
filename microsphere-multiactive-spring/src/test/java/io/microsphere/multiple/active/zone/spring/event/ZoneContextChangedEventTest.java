@@ -6,9 +6,9 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.support.StaticApplicationContext;
 
 import java.beans.PropertyChangeEvent;
-import java.util.Arrays;
 import java.util.List;
 
+import static java.util.Arrays.asList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
@@ -21,7 +21,7 @@ class ZoneContextChangedEventTest {
     void testGetZoneContext() {
         ApplicationContext context = new StaticApplicationContext();
         ZoneContext zoneContext = ZoneContext.get();
-        List<PropertyChangeEvent> events = Arrays.asList(
+        List<PropertyChangeEvent> events = asList(
                 new PropertyChangeEvent(zoneContext, "zone", "old-zone", "new-zone")
         );
 
@@ -36,7 +36,7 @@ class ZoneContextChangedEventTest {
         ZoneContext zoneContext = ZoneContext.get();
         PropertyChangeEvent pce1 = new PropertyChangeEvent(zoneContext, "zone", "old-zone", "new-zone");
         PropertyChangeEvent pce2 = new PropertyChangeEvent(zoneContext, "enabled", true, false);
-        List<PropertyChangeEvent> events = Arrays.asList(pce1, pce2);
+        List<PropertyChangeEvent> events = asList(pce1, pce2);
 
         ZoneContextChangedEvent event = new ZoneContextChangedEvent(context, zoneContext, events);
 
@@ -50,7 +50,7 @@ class ZoneContextChangedEventTest {
     void testGetSource() {
         StaticApplicationContext context = new StaticApplicationContext();
         ZoneContext zoneContext = ZoneContext.get();
-        List<PropertyChangeEvent> events = Arrays.asList(
+        List<PropertyChangeEvent> events = asList(
                 new PropertyChangeEvent(zoneContext, "zone", "a", "b")
         );
 

@@ -7,9 +7,9 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
-import java.nio.file.Files;
 import java.nio.file.Path;
 
+import static java.nio.file.Files.write;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
@@ -40,7 +40,7 @@ class HttpUtilsTest {
     void testDoGetWithNonHttpUrl(@TempDir Path tempDir) throws IOException {
         // Create a temp file to use with file:// URL
         Path tempFile = tempDir.resolve("test.txt");
-        Files.write(tempFile, "test content".getBytes());
+        write(tempFile, "test content".getBytes());
 
         // A file:// URL will create a FileURLConnection (not HttpURLConnection)
         // so the instanceof check returns false, and the method returns null

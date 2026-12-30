@@ -5,12 +5,13 @@ import org.springframework.core.env.Environment;
 import org.springframework.core.env.MapPropertySource;
 import org.springframework.core.env.StandardEnvironment;
 
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
 import static io.microsphere.multiple.active.zone.ZoneConstants.LOCATOR_FAST_FAIL_PROPERTY_NAME;
+import static java.util.Arrays.asList;
+import static java.util.Collections.emptyList;
+import static java.util.Collections.singletonList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -116,7 +117,7 @@ class CompositeZoneLocatorTest {
     @Test
     void testSupportsWhenAtLeastOneSupports() {
         CompositeZoneLocator composite = new CompositeZoneLocator(
-                Arrays.asList(unsupportedLocator(), fixedLocator("zone-a"))
+                asList(unsupportedLocator(), fixedLocator("zone-a"))
         );
         assertTrue(composite.supports(newEnvironment()));
     }
@@ -124,7 +125,7 @@ class CompositeZoneLocatorTest {
     @Test
     void testSupportsWhenNoneSupport() {
         CompositeZoneLocator composite = new CompositeZoneLocator(
-                Arrays.asList(unsupportedLocator(), unsupportedLocator())
+                asList(unsupportedLocator(), unsupportedLocator())
         );
         assertFalse(composite.supports(newEnvironment()));
     }
@@ -132,7 +133,7 @@ class CompositeZoneLocatorTest {
     @Test
     void testLocateWithFirstMatchingLocator() {
         CompositeZoneLocator composite = new CompositeZoneLocator(
-                Arrays.asList(fixedLocator("zone-a"), fixedLocator("zone-b"))
+                asList(fixedLocator("zone-a"), fixedLocator("zone-b"))
         );
         String zone = composite.locate(newEnvironment());
         assertEquals("zone-a", zone);
@@ -141,7 +142,7 @@ class CompositeZoneLocatorTest {
     @Test
     void testLocateCachesResult() {
         CompositeZoneLocator composite = new CompositeZoneLocator(
-                Collections.singletonList(fixedLocator("zone-cached"))
+                singletonList(fixedLocator("zone-cached"))
         );
         Environment env = newEnvironment();
         String zone1 = composite.locate(env);
@@ -153,7 +154,7 @@ class CompositeZoneLocatorTest {
     @Test
     void testLocateReturnsNullWhenNoneLocates() {
         CompositeZoneLocator composite = new CompositeZoneLocator(
-                Arrays.asList(nullLocator(), nullLocator())
+                asList(nullLocator(), nullLocator())
         );
         String zone = composite.locate(newEnvironment());
         assertNull(zone);
@@ -162,7 +163,7 @@ class CompositeZoneLocatorTest {
     @Test
     void testLocateSkipsUnsupportedLocators() {
         CompositeZoneLocator composite = new CompositeZoneLocator(
-                Arrays.asList(unsupportedLocator(), fixedLocator("zone-b"))
+                asList(unsupportedLocator(), fixedLocator("zone-b"))
         );
         String zone = composite.locate(newEnvironment());
         assertEquals("zone-b", zone);
@@ -171,7 +172,7 @@ class CompositeZoneLocatorTest {
     @Test
     void testLocateWithFastFailOnNullZone() {
         CompositeZoneLocator composite = new CompositeZoneLocator(
-                Collections.singletonList(nullLocator())
+                singletonList(nullLocator())
         );
         assertThrows(IllegalStateException.class, () -> composite.locate(newFastFailEnvironment()));
     }
@@ -179,7 +180,7 @@ class CompositeZoneLocatorTest {
     @Test
     void testLocateWithFastFailOnException() {
         CompositeZoneLocator composite = new CompositeZoneLocator(
-                Collections.singletonList(throwingLocator())
+                singletonList(throwingLocator())
         );
         assertThrows(IllegalStateException.class, () -> composite.locate(newFastFailEnvironment()));
     }
@@ -188,7 +189,7 @@ class CompositeZoneLocatorTest {
     void testLocateWithExceptionNoFastFail() {
         // Exception is logged but execution continues
         CompositeZoneLocator composite = new CompositeZoneLocator(
-                Arrays.asList(throwingLocator(), fixedLocator("zone-fallback"))
+                asList(throwingLocator(), fixedLocator("zone-fallback"))
         );
         String zone = composite.locate(newEnvironment());
         assertEquals("zone-fallback", zone);
@@ -197,7 +198,7 @@ class CompositeZoneLocatorTest {
     @Test
     void testToString() {
         CompositeZoneLocator composite = new CompositeZoneLocator(
-                Collections.singletonList(fixedLocator("zone-x"))
+                singletonList(fixedLocator("zone-x"))
         );
         String str = composite.toString();
         assertNotNull(str);
@@ -206,7 +207,7 @@ class CompositeZoneLocatorTest {
 
     @Test
     void testLocateWithEmptyLocatorList() {
-        CompositeZoneLocator composite = new CompositeZoneLocator(Collections.emptyList());
+        CompositeZoneLocator composite = new CompositeZoneLocator(emptyList());
         assertFalse(composite.supports(newEnvironment()));
         String zone = composite.locate(newEnvironment());
         assertNull(zone);

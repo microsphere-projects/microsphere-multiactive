@@ -19,7 +19,7 @@ import static io.microsphere.spring.cloud.client.service.registry.constants.Serv
 /**
  * Zone Auto-Configuration for Spring Cloud
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see io.microsphere.multiple.active.zone.spring.boot.autoconfigure.ZoneAutoConfiguration
  * @since 1.0.0
  */

@@ -7,9 +7,9 @@ import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 import static io.microsphere.logging.LoggerFactory.getLogger;
 
 /**
- * The utilities class for Zone
+ * The utility class for zone
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public abstract class ZoneUtils {

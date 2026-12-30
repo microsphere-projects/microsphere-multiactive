@@ -9,9 +9,9 @@ import static io.microsphere.multiple.active.zone.ZoneConstants.ZONE_PROPERTY_NA
 import static io.microsphere.util.StringUtils.isNotBlank;
 
 /**
- * The handler to attach zone
+ * The handler to attach the zone into the metadata
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ZoneContext
  * @since 1.0.0
  */
@@ -37,7 +37,7 @@ public class ZoneAttachmentHandler {
                 logger.warn("The zone ['{}'] can't be attached into meta-data [name : '{}']", zone, propertyName);
             }
         } else {
-            logger.warn("No zone info can't be found in the context!");
+            logger.warn("No zone info can be found in the context!");
         }
     }
 }

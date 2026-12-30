@@ -18,11 +18,11 @@ import static io.microsphere.util.StringUtils.split;
  * Zone Preference Filter
  *
  * @param <E> the type of entity to filter
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  */
 public class ZonePreferenceFilter<E> {
 
-    private final static Logger logger = getLogger(ZonePreferenceFilter.class);
+    private static final Logger logger = getLogger(ZonePreferenceFilter.class);
 
     private final ZoneContext zoneContext;
 
@@ -64,7 +64,7 @@ public class ZonePreferenceFilter<E> {
 
         List<E> targetEntities = entities;
 
-        // Disable Zone Case
+        // Disabled zone case
         String disabledZone = zoneContext.getPreferenceUpstreamDisabledZone();
 
         if (disabledZone != null) {
@@ -80,7 +80,7 @@ public class ZonePreferenceFilter<E> {
             totalSize = currentSize;
         }
 
-        // Enabled case
+        // Zone preference enabled case
         List<E> sameZoneEntities = new LinkedList<>();
 
         int zoneCount = 0;
@@ -121,7 +121,7 @@ public class ZonePreferenceFilter<E> {
             return sameZoneEntities;
         }
 
-        // No matched
+        // No match
         logger.trace("No same zone ['{}'] entity was found, total entities size : {} , zone count : {}", zone, totalSize, zoneCount);
         return targetEntities;
     }

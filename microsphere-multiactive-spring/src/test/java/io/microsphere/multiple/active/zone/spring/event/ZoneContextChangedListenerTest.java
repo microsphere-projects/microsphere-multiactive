@@ -4,16 +4,15 @@ import io.microsphere.multiple.active.zone.ZoneContext;
 import io.microsphere.multiple.active.zone.spring.CompositeZoneLocator;
 import io.microsphere.multiple.active.zone.spring.DefaultZoneLocator;
 import io.microsphere.multiple.active.zone.spring.ZoneLocator;
-import io.microsphere.multiple.active.zone.spring.ZoneUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.context.ApplicationEvent;
 import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.context.support.GenericApplicationContext;
 import org.springframework.core.env.Environment;
 import org.springframework.core.env.MapPropertySource;
 
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -26,6 +25,9 @@ import static io.microsphere.multiple.active.zone.ZoneConstants.PREFERENCE_UPSTR
 import static io.microsphere.multiple.active.zone.ZoneConstants.PREFERENCE_UPSTREAM_ZONE_READY_PERCENTAGE_PROPERTY_NAME;
 import static io.microsphere.multiple.active.zone.ZoneConstants.ZONE_ENABLED_PROPERTY_NAME;
 import static io.microsphere.multiple.active.zone.ZoneConstants.ZONE_PROPERTY_NAME;
+import static io.microsphere.multiple.active.zone.spring.ZoneUtils.ZONE_CONTEXT_BEAN_NAME;
+import static io.microsphere.multiple.active.zone.spring.ZoneUtils.ZONE_LOCATOR_BEAN_NAME;
+import static java.util.Collections.singletonList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -53,11 +55,11 @@ class ZoneContextChangedListenerTest {
         GenericApplicationContext ctx = new GenericApplicationContext();
 
         // Register beans
-        ctx.getBeanFactory().registerSingleton(ZoneUtils.ZONE_CONTEXT_BEAN_NAME, zoneContext);
+        ctx.getBeanFactory().registerSingleton(ZONE_CONTEXT_BEAN_NAME, zoneContext);
         ZoneLocator compositeLocator = new CompositeZoneLocator(
-                Collections.singletonList(new DefaultZoneLocator())
+                singletonList(new DefaultZoneLocator())
         );
-        ctx.getBeanFactory().registerSingleton(ZoneUtils.ZONE_LOCATOR_BEAN_NAME, compositeLocator);
+        ctx.getBeanFactory().registerSingleton(ZONE_LOCATOR_BEAN_NAME, compositeLocator);
 
         // Add properties
         if (props != null && !props.isEmpty()) {
@@ -166,11 +168,11 @@ class ZoneContextChangedListenerTest {
         final boolean[] eventReceived = {false};
 
         GenericApplicationContext ctx = new GenericApplicationContext();
-        ctx.getBeanFactory().registerSingleton(ZoneUtils.ZONE_CONTEXT_BEAN_NAME, zoneContext);
+        ctx.getBeanFactory().registerSingleton(ZONE_CONTEXT_BEAN_NAME, zoneContext);
         ZoneLocator locator = new CompositeZoneLocator(
-                Collections.singletonList(new DefaultZoneLocator())
+                singletonList(new DefaultZoneLocator())
         );
-        ctx.getBeanFactory().registerSingleton(ZoneUtils.ZONE_LOCATOR_BEAN_NAME, locator);
+        ctx.getBeanFactory().registerSingleton(ZONE_LOCATOR_BEAN_NAME, locator);
         ctx.getEnvironment().getPropertySources()
                 .addFirst(new MapPropertySource("test-props", props));
 
@@ -198,11 +200,11 @@ class ZoneContextChangedListenerTest {
         final boolean[] eventReceived = {false};
 
         GenericApplicationContext ctx = new GenericApplicationContext();
-        ctx.getBeanFactory().registerSingleton(ZoneUtils.ZONE_CONTEXT_BEAN_NAME, zoneContext);
+        ctx.getBeanFactory().registerSingleton(ZONE_CONTEXT_BEAN_NAME, zoneContext);
         ZoneLocator locator = new CompositeZoneLocator(
-                Collections.singletonList(new DefaultZoneLocator())
+                singletonList(new DefaultZoneLocator())
         );
-        ctx.getBeanFactory().registerSingleton(ZoneUtils.ZONE_LOCATOR_BEAN_NAME, locator);
+        ctx.getBeanFactory().registerSingleton(ZONE_LOCATOR_BEAN_NAME, locator);
 
         ctx.addApplicationListener(event -> {
             if (event instanceof ZoneContextChangedEvent) {
@@ -229,11 +231,8 @@ class ZoneContextChangedListenerTest {
         props.put(ZONE_PROPERTY_NAME, ORIGINAL_ZONE);
 
         try (GenericApplicationContext ctx = buildContext(props)) {
-            // After revert, zone should be what the locator finds - which is DEFAULT_ZONE since no zone property
-            // (ZONE_PROPERTY_NAME is set to "originalZone" which causes revert, then locator will use DEFAULT_ZONE
-            // because the locate finds "originalZone" as property but that gets reverted...)
-            // The DefaultZoneLocator reads ZONE_PROPERTY_NAME which is "originalZone" so it returns "originalZone"
-            assertNotNull(zoneContext.getZone());
+            // After revert, DefaultZoneLocator reads ZONE_PROPERTY_NAME ("originalZone"), so the zone stays "originalZone"
+            assertEquals(ORIGINAL_ZONE, zoneContext.getZone());
         }
     }
 
@@ -272,14 +271,13 @@ class ZoneContextChangedListenerTest {
 
     @Test
     void testChangeZoneContextWithUnknownPropertyNameSkipsNull() {
-        // Test the null handler branch in changeZoneContext by creating a subclass
-        // that clears the handlers map but uses the same property names
+        // Test the null handler branch in changeZoneContext by removing one handler from the map
         GenericApplicationContext ctx = new GenericApplicationContext();
-        ctx.getBeanFactory().registerSingleton(ZoneUtils.ZONE_CONTEXT_BEAN_NAME, zoneContext);
+        ctx.getBeanFactory().registerSingleton(ZONE_CONTEXT_BEAN_NAME, zoneContext);
         ZoneLocator locator = new CompositeZoneLocator(
-                Collections.singletonList(new DefaultZoneLocator())
+                singletonList(new DefaultZoneLocator())
         );
-        ctx.getBeanFactory().registerSingleton(ZoneUtils.ZONE_LOCATOR_BEAN_NAME, locator);
+        ctx.getBeanFactory().registerSingleton(ZONE_LOCATOR_BEAN_NAME, locator);
         ctx.refresh();
 
         ZoneContextChangedListener listener = new ZoneContextChangedListener();
@@ -296,10 +294,8 @@ class ZoneContextChangedListenerTest {
     @Test
     void testSupportsEventTypeWithNonMatchingEvent() {
         ZoneContextChangedListener listener = new ZoneContextChangedListener();
-        // Test with a custom event that's not ContextRefreshedEvent
         // Since we're not in Spring Boot/Cloud env, only ContextRefreshedEvent is supported
-        boolean result = listener.supportsEventType(ContextRefreshedEvent.class);
-        assertTrue(result);
+        assertFalse(listener.supportsEventType(ApplicationEvent.class));
     }
 
     @Test
@@ -309,7 +305,7 @@ class ZoneContextChangedListenerTest {
         props.put(ZONE_PROPERTY_NAME, ORIGINAL_ZONE);
 
         GenericApplicationContext ctx = new GenericApplicationContext();
-        ctx.getBeanFactory().registerSingleton(ZoneUtils.ZONE_CONTEXT_BEAN_NAME, zoneContext);
+        ctx.getBeanFactory().registerSingleton(ZONE_CONTEXT_BEAN_NAME, zoneContext);
 
         // ZoneLocator that never supports
         ZoneLocator unsupportedLocator = new ZoneLocator() {
@@ -323,7 +319,7 @@ class ZoneContextChangedListenerTest {
                 return null;
             }
         };
-        ctx.getBeanFactory().registerSingleton(ZoneUtils.ZONE_LOCATOR_BEAN_NAME, unsupportedLocator);
+        ctx.getBeanFactory().registerSingleton(ZONE_LOCATOR_BEAN_NAME, unsupportedLocator);
         ctx.getEnvironment().getPropertySources()
                 .addFirst(new MapPropertySource("test-props", props));
 

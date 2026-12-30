@@ -5,24 +5,24 @@ import org.springframework.core.env.Environment;
 /**
  * The locator for zone
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public interface ZoneLocator {
 
     /**
-     * Current {@link ZoneLocator} supports or not ?
+     * Determines whether the current {@link ZoneLocator} supports the given {@link Environment}.
      *
-     * @param environment {@link Environment}
-     * @return if <code>true</code>, {@link #locate(Environment)} will be invoked, or invocation will be
-     * ignored.
+     * @param environment the Spring {@link Environment}
+     * @return {@code true} if the given environment is supported; otherwise, {@link #locate(Environment)} will not be invoked
      */
     boolean supports(Environment environment);
 
     /**
-     * Locate the zone
+     * Locates the zone.
      *
-     * @return zone info
+     * @param environment the Spring {@link Environment}
+     * @return the zone info, or {@code null} if the zone cannot be located
      */
     String locate(Environment environment);
 
