@@ -5,7 +5,7 @@ import java.util.function.Function;
 /**
  * The zone resolver from the specified entity.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public interface ZoneResolver<E> extends Function<E, String> {

@@ -29,7 +29,7 @@ import java.util.List;
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ZonePreferenceFilter
- * @since org.springframework.cloud.loadbalancer.core.ZonePreferenceServiceInstanceListSupplier
+ * @since 1.0.0
  */
 public class ZonePreferenceServiceInstanceListSupplier extends DelegatingServiceInstanceListSupplier {
 

@@ -4,11 +4,11 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
 import static io.microsphere.multiple.active.zone.ZoneConstants.ZONE_PROPERTY_NAME;
+import static java.util.Collections.unmodifiableMap;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
@@ -61,7 +61,7 @@ class ZoneAttachmentHandlerTest {
     @Test
     void testAttachZoneWithUnmodifiableMap() {
         zoneContext.setZone("zone-b");
-        Map<String, String> unmodifiableMap = Collections.unmodifiableMap(new HashMap<>());
+        Map<String, String> unmodifiableMap = unmodifiableMap(new HashMap<>());
         // Should not throw; handler catches UnsupportedOperationException
         handler.attachZone(unmodifiableMap);
         assertFalse(unmodifiableMap.containsKey(ZONE_PROPERTY_NAME));

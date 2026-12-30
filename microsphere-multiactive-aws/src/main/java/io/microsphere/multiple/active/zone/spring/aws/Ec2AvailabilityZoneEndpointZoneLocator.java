@@ -1,19 +1,19 @@
 package io.microsphere.multiple.active.zone.spring.aws;
 
-import io.microsphere.multiple.active.zone.HttpUtils;
 import io.microsphere.multiple.active.zone.spring.AbstractZoneLocator;
 import io.microsphere.multiple.active.zone.spring.ZoneLocator;
 import org.springframework.context.EnvironmentAware;
 import org.springframework.core.env.Environment;
-import org.springframework.util.StringUtils;
 
+import static io.microsphere.multiple.active.zone.HttpUtils.doGet;
 import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_TIMEOUT;
 import static io.microsphere.multiple.active.zone.ZoneConstants.LOCATOR_TIMEOUT_PROPERTY_NAME;
+import static org.springframework.util.StringUtils.hasText;
 
 /**
  * Amazon EC2 Availability Zone Endpoint {@link ZoneLocator}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ZoneLocator
  * @since 1.0.0
  */
@@ -40,16 +40,16 @@ public class Ec2AvailabilityZoneEndpointZoneLocator extends AbstractZoneLocator 
     public String locate(Environment environment) {
         String uri = getAvailabilityZoneEndpointURI(environment);
         String zone = null;
-        if (StringUtils.hasText(uri)) {
+        if (hasText(uri)) {
             try {
-                zone = HttpUtils.doGet(uri, timeout);
+                zone = doGet(uri, timeout);
                 logger.info("The zone ['{}'] was located from the EC2 Availability Zone Endpoint[URI : '{}' , property name: '{}']", zone, uri,
                         AVAILABILITY_ZONE_ENDPOINT_URI_PROPERTY_NAME);
             } catch (Throwable e) {
                 logger.error("Request Amazon EC2 Availability Zone Endpoint[URI : '{}'] failed", uri, e);
             }
         } else {
-            logger.warn("The property[name : '{}'] of Amazon EC2 Availability Zone Endpoint can't be found",
+            logger.warn("The property [name : '{}'] of Amazon EC2 Availability Zone Endpoint can't be found",
                     AVAILABILITY_ZONE_ENDPOINT_URI_PROPERTY_NAME);
         }
         return zone;

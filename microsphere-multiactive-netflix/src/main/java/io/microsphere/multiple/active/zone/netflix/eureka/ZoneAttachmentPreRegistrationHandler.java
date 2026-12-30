@@ -11,7 +11,7 @@ import java.util.Map;
 /**
  * Eureka {@link PreRegistrationHandler} to attach zone.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see AbstractDiscoveryClientOptionalArgs
  * @since 1.0.0
  */

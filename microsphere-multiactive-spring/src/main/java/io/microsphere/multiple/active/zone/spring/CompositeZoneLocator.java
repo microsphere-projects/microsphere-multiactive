@@ -1,10 +1,7 @@
 package io.microsphere.multiple.active.zone.spring;
 
 import io.microsphere.logging.Logger;
-import org.springframework.core.annotation.AnnotationAwareOrderComparator;
 import org.springframework.core.env.Environment;
-import org.springframework.util.Assert;
-import org.springframework.util.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,11 +10,14 @@ import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.multiple.active.zone.ZoneConstants.CURRENT_ZONE_PROPERTY_NAME;
 import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_LOCATOR_FAST_FAIL;
 import static io.microsphere.multiple.active.zone.ZoneConstants.LOCATOR_FAST_FAIL_PROPERTY_NAME;
+import static org.springframework.core.annotation.AnnotationAwareOrderComparator.sort;
+import static org.springframework.util.Assert.notNull;
+import static org.springframework.util.StringUtils.hasText;
 
 /**
- * The composition of {@link ZoneLocator} list.
+ * The composite implementation of {@link ZoneLocator}.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class CompositeZoneLocator implements ZoneLocator {
@@ -29,14 +29,14 @@ public class CompositeZoneLocator implements ZoneLocator {
     private volatile String zone;
 
     public CompositeZoneLocator(List<ZoneLocator> zoneLocators) {
-        Assert.notNull(zoneLocators, "The argument 'zoneLocators' must not be null!");
+        notNull(zoneLocators, "The argument 'zoneLocators' must not be null!");
         this.zoneLocators = new ArrayList<>(zoneLocators);
-        AnnotationAwareOrderComparator.sort(this.zoneLocators);
+        sort(this.zoneLocators);
     }
 
     @Override
     public boolean supports(Environment environment) {
-        // Supported when at least one object supports.
+        // Supported when at least one zone locator supports.
         for (ZoneLocator zoneLocator : zoneLocators) {
             if (zoneLocator.supports(environment)) {
                 return true;
@@ -47,8 +47,8 @@ public class CompositeZoneLocator implements ZoneLocator {
 
     @Override
     public String locate(Environment environment) {
-        // return the located zone at the first time
-        if (StringUtils.hasText(zone)) {
+        // Return the cached zone if it has already been located
+        if (hasText(zone)) {
             return zone;
         }
 
@@ -73,7 +73,7 @@ public class CompositeZoneLocator implements ZoneLocator {
                         }
                     }
                 } else {
-                    logger.trace("{} does not support to locate the zone", zoneLocator);
+                    logger.trace("{} does not support locating the zone", zoneLocator);
                 }
             } catch (Throwable e) {
                 logger.error("{} failed to locate the zone", zoneLocator, e);
@@ -89,7 +89,7 @@ public class CompositeZoneLocator implements ZoneLocator {
         }
 
         if (zone == null) {
-            logger.warn("The zone can't be located by anyone of zoneLocators : {}", zoneLocators);
+            logger.warn("The zone can't be located by any of the zoneLocators : {}", zoneLocators);
         }
 
         this.zone = zone;

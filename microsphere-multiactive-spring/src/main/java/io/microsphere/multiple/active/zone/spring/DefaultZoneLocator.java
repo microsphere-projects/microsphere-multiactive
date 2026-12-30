@@ -1,15 +1,15 @@
 package io.microsphere.multiple.active.zone.spring;
 
 import org.springframework.core.env.Environment;
-import org.springframework.util.StringUtils;
 
 import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_ZONE;
 import static io.microsphere.multiple.active.zone.ZoneConstants.ZONE_PROPERTY_NAME;
+import static org.springframework.util.StringUtils.hasText;
 
 /**
- * The Default {@link ZoneLocator} implementation
+ * The default {@link ZoneLocator} implementation
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class DefaultZoneLocator extends AbstractZoneLocator {
@@ -28,7 +28,7 @@ public class DefaultZoneLocator extends AbstractZoneLocator {
     @Override
     public String locate(Environment environment) {
         String zone = environment.getProperty(ZONE_PROPERTY_NAME);
-        if (StringUtils.hasText(zone)) {
+        if (hasText(zone)) {
             logger.info("The zone ['{}'] was located from the Spring Property [name: '{}']", zone, ZONE_PROPERTY_NAME);
         } else {
             logger.trace("The property [name : '{}' ] of zone can't be found, the default value ['{}'] will be applied", ZONE_PROPERTY_NAME,
