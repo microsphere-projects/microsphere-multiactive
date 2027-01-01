@@ -11,6 +11,7 @@ import java.io.InputStream;
 import java.util.Map;
 
 import static io.microsphere.io.IOUtils.copyToString;
+import static java.lang.String.valueOf;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.springframework.util.StringUtils.hasText;
 
@@ -56,7 +57,7 @@ public class EcsContainerMetadataFileZoneLocator extends AbstractZoneLocator {
                     ObjectMapper objectMapper = new ObjectMapper();
                     Map metadata = objectMapper.readValue(json, Map.class);
                     Object zoneValue = metadata.get(ZONE_FIELD_NAME);
-                    zone = zoneValue == null ? null : String.valueOf(zoneValue);
+                    zone = zoneValue == null ? null : valueOf(zoneValue);
                     logger.info("The zone ['{}'] was located from the Amazon ECS Container metadata file [path : '{}' , property name: '{}']", zone,
                             metadataFile.getAbsolutePath(), METADATA_FILE_ENV_NAME);
                 } catch (Throwable e) {

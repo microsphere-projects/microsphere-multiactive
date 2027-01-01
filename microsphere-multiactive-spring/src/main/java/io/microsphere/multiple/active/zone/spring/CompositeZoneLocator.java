@@ -10,6 +10,7 @@ import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.multiple.active.zone.ZoneConstants.CURRENT_ZONE_PROPERTY_NAME;
 import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_LOCATOR_FAST_FAIL;
 import static io.microsphere.multiple.active.zone.ZoneConstants.LOCATOR_FAST_FAIL_PROPERTY_NAME;
+import static java.lang.System.setProperty;
 import static org.springframework.core.annotation.AnnotationAwareOrderComparator.sort;
 import static org.springframework.util.Assert.notNull;
 import static org.springframework.util.StringUtils.hasText;
@@ -95,7 +96,7 @@ public class CompositeZoneLocator implements ZoneLocator {
         this.zone = zone;
 
         if (this.zone != null) {
-            System.setProperty(CURRENT_ZONE_PROPERTY_NAME, this.zone);
+            setProperty(CURRENT_ZONE_PROPERTY_NAME, this.zone);
         }
 
         return zone;
