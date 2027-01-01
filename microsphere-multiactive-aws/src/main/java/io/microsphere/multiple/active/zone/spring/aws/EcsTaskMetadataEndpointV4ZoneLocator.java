@@ -11,6 +11,7 @@ import java.util.Map;
 import static io.microsphere.multiple.active.zone.HttpUtils.doGet;
 import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_TIMEOUT;
 import static io.microsphere.multiple.active.zone.ZoneConstants.LOCATOR_TIMEOUT_PROPERTY_NAME;
+import static java.lang.String.valueOf;
 import static org.springframework.util.StringUtils.hasText;
 
 /**
@@ -57,7 +58,7 @@ public class EcsTaskMetadataEndpointV4ZoneLocator extends AbstractZoneLocator im
                 ObjectMapper objectMapper = new ObjectMapper();
                 Map metadata = objectMapper.readValue(json, Map.class);
                 Object zoneValue = metadata.get(ZONE_FIELD_NAME);
-                zone = zoneValue == null ? null : String.valueOf(zoneValue);
+                zone = zoneValue == null ? null : valueOf(zoneValue);
                 logger.info("The zone ['{}'] was located from the Amazon ECS Task metadata endpoint version 4 [URL : '{}' , property name: '{}']",
                         zone, taskURL, METADATA_URI_V4_ENV_NAME);
             } catch (Throwable e) {

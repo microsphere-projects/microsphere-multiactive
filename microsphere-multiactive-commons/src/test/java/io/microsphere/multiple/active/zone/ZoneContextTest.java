@@ -16,6 +16,8 @@ import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_ZONE;
 import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_ZONE_ENABLED;
 import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_ZONE_PREFERENCE_ENABLED;
 import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_ZONE_PREFERENCE_FILTER_ORDER;
+import static java.lang.System.clearProperty;
+import static java.lang.System.setProperty;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -38,7 +40,7 @@ class ZoneContextTest {
     @AfterEach
     void tearDown() {
         zoneContext.reset();
-        System.clearProperty(CURRENT_ZONE_PROPERTY_NAME);
+        clearProperty(CURRENT_ZONE_PROPERTY_NAME);
     }
 
     @Test
@@ -228,13 +230,13 @@ class ZoneContextTest {
 
     @Test
     void testGetCurrentZoneFromSystemProperty() {
-        System.setProperty(CURRENT_ZONE_PROPERTY_NAME, "sys-zone");
+        setProperty(CURRENT_ZONE_PROPERTY_NAME, "sys-zone");
         assertEquals("sys-zone", ZoneContext.getCurrentZone());
     }
 
     @Test
     void testGetCurrentZoneDefault() {
-        System.clearProperty(CURRENT_ZONE_PROPERTY_NAME);
+        clearProperty(CURRENT_ZONE_PROPERTY_NAME);
         assertEquals(DEFAULT_ZONE, ZoneContext.getCurrentZone());
     }
 
