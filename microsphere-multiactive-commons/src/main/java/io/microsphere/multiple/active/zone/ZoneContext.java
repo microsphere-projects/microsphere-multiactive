@@ -20,6 +20,7 @@ import static io.microsphere.multiple.active.zone.ZoneConstants.DEFAULT_ZONE_PRE
 import static io.microsphere.util.StringUtils.isBlank;
 import static io.microsphere.util.StringUtils.split;
 import static io.microsphere.util.StringUtils.trimAllWhitespace;
+import static java.lang.System.getProperty;
 
 /**
  * The context of zone
@@ -230,6 +231,6 @@ public class ZoneContext {
      * @return non-null
      */
     public static String getCurrentZone() {
-        return System.getProperty(CURRENT_ZONE_PROPERTY_NAME, DEFAULT_ZONE);
+        return getProperty(CURRENT_ZONE_PROPERTY_NAME, DEFAULT_ZONE);
     }
 }
